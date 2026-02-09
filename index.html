@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For My Love ❤️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: linear-gradient(45deg, #ffafbd, #ffc3a0);
+            text-align: center;
+            padding: 20px;
+            color: #8a2a44;
+            line-height: 1.6;
+            overflow-x: hidden;
+            margin: 0;
+            min-height: 100vh;
+        }
+        
+        /* Initial overlay with big heart */
+        #initialOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #ffafbd, #ffc3a0);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 1.5s ease, visibility 1.5s ease;
+        }
+        
+        #bigHeart {
+            font-size: 120px;
+            color: #ff4d6d;
+            cursor: pointer;
+            animation: heartbeat 1.5s infinite, floatUpDown 3s infinite ease-in-out;
+            text-shadow: 0 0 20px rgba(255, 77, 109, 0.5);
+            margin-bottom: 30px;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes floatUpDown {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.2); }
+        }
+        
+        #initialMessage {
+            font-size: 24px;
+            color: #8a2a44;
+            margin-top: 20px;
+            opacity: 0.9;
+            font-family: 'Brush Script MT', cursive;
+            animation: fadeInOut 2.5s infinite;
+            text-align: center;
+            max-width: 80%;
+        }
+        
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+        
+        .fade-out {
+            opacity: 0 !important;
+            visibility: hidden !important;
+        }
+        
+        /* Original website content - initially hidden */
+        #websiteContent {
+            display: none;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+        
+        .content-visible {
+            display: block !important;
+            opacity: 1 !important;
+        }
+        
+        /* Original styles for the website */
+        .heart { 
+            color: #ff4d6d; 
+            font-size: 40px; 
+            animation: heartbeat 1.5s infinite;
+            cursor: pointer;
+            display: inline-block;
+        }
+        
+        .message {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin: 30px auto;
+            max-width: 700px;
+            text-align: left;
+        }
+        
+        .letter {
+            font-style: italic;
+            font-size: 18px;
+            padding: 30px;
+            background: #fff9fa;
+            border-left: 5px solid #ff4d6d;
+            border-radius: 10px;
+            margin: 20px 0;
+            line-height: 1.8;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .letter:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 77, 109, 0.2);
+        }
+        
+        .letter:before {
+            content: "❤️";
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            font-size: 30px;
+            background: white;
+            padding: 0 10px;
+        }
+        
+        .photos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 40px 0;
+        }
+        
+        .photos img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, filter 0.3s;
+        }
+        
+        .photos img:hover {
+            transform: scale(1.08);
+            filter: brightness(1.1);
+        }
+        
+        h1 {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 42px;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            color: #a83257;
+            border-bottom: 2px dashed #ffafbd;
+            padding-bottom: 10px;
+            font-family: 'Brush Script MT', cursive;
+            font-size: 32px;
+            margin-top: 40px;
+        }
+        
+        footer {
+            margin-top: 40px;
+            padding: 20px;
+            font-size: 18px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .signature {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 28px;
+            color: #a83257;
+            margin-top: 30px;
+            text-align: right;
+            font-weight: bold;
+        }
+        
+        .music-note {
+            font-size: 24px;
+            animation: float 3s infinite ease-in-out;
+            display: inline-block;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .floating-hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.3;
+            animation: floatAround 15s infinite linear;
+        }
+        
+        @keyframes floatAround {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(100px, 100vh) rotate(360deg); }
+        }
+        
+        .music-player {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 15px;
+            margin: 20px auto;
+            max-width: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .play-btn {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        
+        .play-btn:hover {
+            background: #ff3355;
+        }
+        
+        @media (max-width: 768px) {
+            .photos img {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .message {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 32px;
+            }
+            
+            .letter {
+                font-size: 16px;
+                padding: 20px;
+            }
+            
+            #bigHeart {
+                font-size: 80px;
+            }
+            
+            #initialMessage {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Initial overlay with big heart -->
+    <div id="initialOverlay">
+        <div id="bigHeart">❤️</div>
+        <div id="initialMessage">Happy Valentine's Day, My Love!<br><span style="font-size: 18px;">Click the heart to open my love letter</span></div>
+    </div>
+    
+    <!-- Original website content - initially hidden -->
+    <div id="websiteContent">
+        <!-- Floating hearts background -->
+        <div class="floating-hearts" id="floatingHearts"></div>
+        
+        <div class="message">
+            <h1><span class="heart">❤️</span> Happy Valentine's Day, My Love! <span class="heart">❤️</span></h1>
+            <p style="text-align: center; font-size: 20px;">Every day with you feels like a beautiful adventure...</p>
+            
+            <!-- Music player simulation -->
+            <div class="music-player">
+                <span class="music-note">🎵</span>
+                <span>Your voice is my favorite melody</span>
+                <span class="music-note">🎶</span>
+            </div>
+        </div>
+        
+        <h2>Our Favorite Memories</h2>
+        <div class="photos">
+            <!-- Add your photos here -->
+            <img src="tomylove1.jpg" alt="Happy moment">
+            <img src="tomylove2.jpg" alt="Beautiful smile">
+            <img src="tomylove3.jpg" alt="Together forever">
+        </div>
+        
+        <div class="message">
+            <h2 style="text-align: center;">My Love Letter to You</h2>
+            <div class="letter" id="loveLetter">
+                <p>My Dearest Love,</p>
+                
+                <p>Every time I hear your voice, especially when you sing for me, it feels like the world becomes softer and everything makes sense. <span class="music-note">🎵</span> Your songs stay in my mind even after the music stops, and your sweetness stays in my heart long after the day ends.</p>
+                
+                <p>You are so mabait, caring, and gentle with me in ways I've never experienced before. That's why this feeling is new to me it's my first time loving someone this deeply. You make me feel special just by being yourself, and I'm grateful every day that I get to call you mine.</p>
+                
+                <p>Thank you for your love, for your voice that comforts me, and for your kindness that makes me a better person. I hope you always remember that I cherish you, and I'm here for you, always.</p>
+                
+                <p>I love you, more than words can explain.</p>
+                
+                <div class="signature">Forever yours</div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Made with <span class="heart" id="bigHeartFooter">❤️</span> for the most amazing person in my life</p>
+            <p>Happy Valentine's Day, my love <span class="music-note">🎶</span></p>
+        </footer>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initial overlay elements
+            const initialOverlay = document.getElementById('initialOverlay');
+            const bigHeart = document.getElementById('bigHeart');
+            const websiteContent = document.getElementById('websiteContent');
+            
+            // When big heart is clicked, reveal the website
+            bigHeart.addEventListener('click', function() {
+                // Add fade-out animation to the overlay
+                initialOverlay.classList.add('fade-out');
+                
+                // Show the website content after a short delay
+                setTimeout(() => {
+                    websiteContent.classList.add('content-visible');
+                    
+                    // Start creating floating hearts for the background
+                    createFloatingHearts();
+                    
+                    // Initialize website interactions
+                    initWebsiteInteractions();
+                }, 800);
+                
+                // Create heart explosion effect
+                createHeartExplosion();
+            });
+            
+            // Function to create floating hearts for the background
+            function createFloatingHearts() {
+                const floatingHearts = document.getElementById('floatingHearts');
+                for (let i = 0; i < 20; i++) {
+                    const heart = document.createElement('div');
+                    heart.className = 'floating-heart';
+                    heart.innerHTML = '❤️';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.top = Math.random() * 100 + 'vh';
+                    heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                    heart.style.fontSize = (Math.random() * 10 + 15) + 'px';
+                    heart.style.opacity = Math.random() * 0.3 + 0.1;
+                    floatingHearts.appendChild(heart);
+                }
+            }
+            
+            // Function to create heart explosion effect
+            function createHeartExplosion() {
+                for (let i = 0; i < 25; i++) {
+                    const explodingHeart = document.createElement('div');
+                    explodingHeart.innerHTML = '❤️';
+                    explodingHeart.style.cssText = `
+                        position: fixed;
+                        top: 50%;
+                        left: 50%;
+                        font-size: ${Math.random() * 30 + 20}px;
+                        z-index: 10000;
+                        animation: explode 1.5s forwards;
+                        pointer-events: none;
+                    `;
+                    
+                    // Add explosion animation
+                    const explodeStyle = document.createElement('style');
+                    explodeStyle.textContent = `
+                        @keyframes explode {
+                            0% { 
+                                transform: translate(-50%, -50%) scale(1); 
+                                opacity: 1; 
+                            }
+                            100% { 
+                                transform: translate(
+                                    ${Math.random() * 300 - 150}px, 
+                                    ${-Math.random() * 200 - 100}px
+                                ) scale(0); 
+                                opacity: 0;
+                            }
+                        }
+                    `;
+                    document.head.appendChild(explodeStyle);
+                    
+                    document.body.appendChild(explodingHeart);
+                    setTimeout(() => {
+                        if (explodingHeart.parentNode) {
+                            document.body.removeChild(explodingHeart);
+                        }
+                        document.head.removeChild(explodeStyle);
+                    }, 1500);
+                }
+            }
+            
+            // Initialize website interactions
+            function initWebsiteInteractions() {
+                // Heart click animation
+                const hearts = document.querySelectorAll('.heart');
+                hearts.forEach(heart => {
+                    heart.addEventListener('click', function() {
+                        const colors = ['#ff4d6d', 'gold', '#ff3366', '#ff6699', '#ff0066'];
+                        const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                        this.style.color = randomColor;
+                        
+                        // Create a small animation
+                        this.style.transform = 'scale(1.5)';
+                        setTimeout(() => {
+                            this.style.transform = 'scale(1)';
+                        }, 300);
+                    });
+                });
+                
+                // Love letter interaction
+                const loveLetter = document.getElementById('loveLetter');
+                loveLetter.addEventListener('click', function() {
+                    const messages = [
+                        "Your voice still echoes in my heart...",
+                        "Every day with you is a blessing",
+                        "I cherish you more than words can say",
+                        "You are my everything",
+                        "Thank you for being you ❤️"
+                    ];
+                    const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                    
+                    // Create a temporary message
+                    const messageDiv = document.createElement('div');
+                    messageDiv.textContent = randomMessage;
+                    messageDiv.style.cssText = `
+                        position: fixed;
+                        top: 50%;
+                        left: 50%;
+                        transform: translate(-50%, -50%);
+                        background: rgba(255, 77, 109, 0.9);
+                        color: white;
+                        padding: 20px 30px;
+                        border-radius: 15px;
+                        z-index: 1000;
+                        font-size: 18px;
+                        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                        animation: fadeInOutMessage 2s forwards;
+                    `;
+                    
+                    // Add animation styles
+                    const style = document.createElement('style');
+                    style.textContent = `
+                        @keyframes fadeInOutMessage {
+                            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+                            20% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+                            80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+                            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                    
+                    document.body.appendChild(messageDiv);
+                    setTimeout(() => {
+                        document.body.removeChild(messageDiv);
+                        document.head.removeChild(style);
+                    }, 2000);
+                });
+                
+                // Big heart in footer
+                const bigHeartFooter = document.getElementById('bigHeartFooter');
+                bigHeartFooter.addEventListener('click', function() {
+                    // Create heart explosion from footer
+                    for (let i = 0; i < 15; i++) {
+                        const explodingHeart = document.createElement('div');
+                        explodingHeart.innerHTML = '❤️';
+                        explodingHeart.style.cssText = `
+                            position: fixed;
+                            top: ${window.innerHeight - 100}px;
+                            left: 50%;
+                            font-size: 24px;
+                            z-index: 1000;
+                            animation: explodeFooter 1.5s forwards;
+                            pointer-events: none;
+                        `;
+                        
+                        // Add explosion animation
+                        const explodeStyle = document.createElement('style');
+                        explodeStyle.textContent = `
+                            @keyframes explodeFooter {
+                                0% { transform: translate(0, 0) scale(1); opacity: 1; }
+                                100% { 
+                                    transform: translate(${Math.random() * 200 - 100}px, ${-Math.random() * 200 - 100}px) scale(0); 
+                                    opacity: 0;
+                                }
+                            }
+                        `;
+                        document.head.appendChild(explodeStyle);
+                        
+                        document.body.appendChild(explodingHeart);
+                        setTimeout(() => {
+                            if (explodingHeart.parentNode) {
+                                document.body.removeChild(explodingHeart);
+                            }
+                            document.head.removeChild(explodeStyle);
+                        }, 1500);
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
